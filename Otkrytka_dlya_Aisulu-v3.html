@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С Днём Рождения, Айсулу!</title>
+<meta name="claude:search" content="Одностраничная поздравительная открытка ко дню рождения в нежно-розовом стиле. Конфетти, итальянская цитата, карточка с поздравлением и раскрывающийся сюрприз с тёплыми пожеланиями.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎂%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#FCE7F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF5F7;
+    --blush: #FCE7F3;
+    --rose-soft: #FBCFE8;
+    --pink: #EC4899;
+    --pink-deep: #DB2777;
+    --gold: #FBBF24;
+    --ink: #3B1828;
+    --ink-soft: rgba(59, 24, 40, .72);
+    --glass: rgba(255, 255, 255, .55);
+    --glass-border: rgba(255, 255, 255, .8);
+    --shadow: 0 20px 50px -20px rgba(219, 39, 119, .35);
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    line-height: 1.65;
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--cream) 0%, var(--blush) 50%, var(--rose-soft) 100%) fixed;
+    overflow-x: hidden;
+  }
+  /* Мягкие размытые пятна на фоне */
+  body::before, body::after {
+    content: ""; position: fixed; z-index: -1; border-radius: 50%; filter: blur(80px); opacity: .5;
+  }
+  body::before { width: 380px; height: 380px; background: #F9A8D4; top: -100px; left: -100px; }
+  body::after  { width: 420px; height: 420px; background: #FDE68A; bottom: -140px; right: -120px; opacity: .35; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+  section { padding: 24px 0; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100svh; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; gap: 28px; padding: 48px 0 32px;
+  }
+  .badge {
+    padding: 8px 20px; border-radius: 999px; font-size: .95rem; font-weight: 500;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    color: var(--pink-deep); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 700; line-height: 1.1;
+    font-size: clamp(2.6rem, 9vw, 5rem); letter-spacing: -.01em;
+    background: linear-gradient(120deg, var(--ink) 30%, var(--pink-deep) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: introRise 1.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes introRise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+  .quote {
+    max-width: 480px; padding: 26px 30px; border-radius: 28px;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--shadow); position: relative;
+  }
+  .quote::before {
+    content: "“"; position: absolute; top: -18px; left: 22px; font: 700 4.5rem/1 var(--serif);
+    color: var(--pink); opacity: .55;
+  }
+  .quote p { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 4.5vw, 1.8rem); line-height: 1.3; }
+  .quote small { display: block; margin-top: 10px; font-size: .9rem; color: var(--ink-soft); }
+
+  .btn {
+    font: 600 1rem var(--sans); border: 0; cursor: pointer; border-radius: 999px;
+    padding: 14px 28px; color: #fff; background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+    box-shadow: 0 12px 28px -10px rgba(219, 39, 119, .6);
+    transition: transform .2s ease, box-shadow .2s ease; text-decoration: none; display: inline-block;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -10px rgba(219, 39, 119, .7); }
+  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .btn-big { font-size: 1.15rem; padding: 18px 36px; }
+
+  /* ---------- Большая надпись сверху ---------- */
+  .top-greeting {
+    font-family: "Marck Script", var(--serif); font-weight: 400; line-height: 1.05;
+    font-size: clamp(2.6rem, 11vw, 5.5rem); color: var(--pink-deep);
+    animation: introRise 1s cubic-bezier(.2, .7, .2, 1) both, glow 3.5s ease-in-out 1s infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 4px 18px rgba(236, 72, 153, .25); }
+    to { text-shadow: 0 6px 30px rgba(236, 72, 153, .6), 0 0 12px rgba(251, 191, 36, .45); }
+  }
+
+  /* ---------- Карточки ---------- */
+  .card {
+    padding: clamp(24px, 5vw, 44px); border-radius: 32px;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow);
+  }
+  h2 { font-family: var(--serif); font-size: clamp(1.7rem, 5vw, 2.3rem); margin-bottom: 16px; }
+  .wish { font-size: 1.1rem; white-space: pre-line; }
+
+  /* ---------- Терминал-подарок ---------- */
+  .terminal {
+    border-radius: 20px; overflow: hidden; color: #FBE8F3;
+    background: linear-gradient(160deg, #4A1D3F, #2E1130);
+    box-shadow: 0 24px 60px -20px rgba(74, 29, 63, .7);
+  }
+  .term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: rgba(255,255,255,.07); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot:nth-child(1) { background: #F472B6; } .dot:nth-child(2) { background: #FBBF24; } .dot:nth-child(3) { background: #C4B5FD; }
+  .term-title { margin-left: 8px; font: .85rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; opacity: .8; }
+  .term-body { padding: 28px 24px 32px; text-align: center; display: grid; gap: 22px; justify-items: center; }
+  .term-body code { font: .95rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: left; }
+  .prompt { color: #F9A8D4; }
+  .cursor { display: inline-block; width: 8px; height: 1em; background: #F9A8D4; vertical-align: -2px; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Раскрытие подарка (grid-rows трюк для плавной высоты) */
+  .reveal { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .8s ease, opacity .8s ease; }
+  .reveal.open { grid-template-rows: 1fr; opacity: 1; }
+  .reveal > div { overflow: hidden; }
+  .gift-content { padding-top: 28px; display: grid; gap: 18px; }
+  .gift-content h3 { font-family: var(--serif); font-size: 1.5rem; }
+  .gift-note {
+    padding: 20px 24px; border-radius: 22px;
+    background: rgba(255, 255, 255, .68); border: 1px solid var(--glass-border);
+    font-size: 1.05rem; white-space: pre-line;
+  }
+
+  /* ---------- Атмосфера: лепестки, сердечки, бабочки, искры ---------- */
+  main, footer { position: relative; z-index: 1; }
+  .ambient, .fly-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .ambient { z-index: 0; }
+  .fly-layer { z-index: 3; }
+  .petal {
+    position: absolute; top: 0; width: var(--w); height: calc(var(--w) * 1.3);
+    background: linear-gradient(135deg, #FBCFE8, #F472B6); opacity: .75;
+    border-radius: 150% 0 150% 0; animation: fall var(--t) linear var(--dl) infinite;
+  }
+  @keyframes fall {
+    0% { transform: translate3d(0, -12vh, 0) rotate(0); }
+    50% { transform: translate3d(var(--x), 50vh, 0) rotate(200deg); }
+    100% { transform: translate3d(calc(var(--x) * -.5), 112vh, 0) rotate(400deg); }
+  }
+  .heart { position: absolute; bottom: -30px; color: #F472B6; opacity: 0; font-size: var(--w); animation: rise var(--t) ease-in var(--dl) infinite; }
+  @keyframes rise {
+    0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+    15% { opacity: .7; }
+    100% { transform: translate3d(var(--x), -105vh, 0) scale(1.1); opacity: 0; }
+  }
+  .sparkles { position: absolute; inset: 0; pointer-events: none; }
+  .sparkles span { position: absolute; color: var(--gold); font-size: var(--w); animation: twinkle var(--t) ease-in-out var(--dl) infinite; }
+  @keyframes twinkle {
+    0%, 100% { opacity: .15; transform: scale(.6) rotate(0); }
+    50% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+  }
+  .bfly { position: absolute; top: 0; left: 0; will-change: transform; animation: var(--path) var(--t) linear var(--dl) infinite; }
+  .bfly svg { display: block; animation: bob 1.6s ease-in-out infinite; filter: drop-shadow(0 3px 4px rgba(219, 39, 119, .25)); }
+  .wings { transform-origin: 30px 25px; animation: flap .45s ease-in-out infinite; }
+  .w1 { fill: var(--w1); } .w2 { fill: var(--w2); }
+  @keyframes flap { 50% { transform: scaleX(.22); } }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  @keyframes path-a {
+    0% { transform: translate(-12vw, 72vh) rotate(18deg); }
+    25% { transform: translate(24vw, 38vh) rotate(-14deg); }
+    50% { transform: translate(52vw, 62vh) rotate(16deg); }
+    75% { transform: translate(78vw, 22vh) rotate(-12deg); }
+    100% { transform: translate(112vw, 44vh) rotate(10deg); }
+  }
+  @keyframes path-b {
+    0% { transform: translate(110vw, 20vh) rotate(-16deg); }
+    30% { transform: translate(70vw, 52vh) rotate(12deg); }
+    60% { transform: translate(34vw, 30vh) rotate(-18deg); }
+    100% { transform: translate(-14vw, 68vh) rotate(14deg); }
+  }
+
+  /* ---------- Цветы: растёт стебель, раскрывается бутон, затем лёгкое покачивание ---------- */
+  .hero { position: relative; padding-bottom: 130px; }
+  .garden { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; pointer-events: none; }
+  .garden-foot { position: relative; height: 120px; max-width: 760px; margin: 0 auto 8px; }
+  .garden-gift { position: relative; bottom: auto; height: 120px; }
+  .flower { position: absolute; bottom: 0; width: 0; height: 0; transform-origin: bottom center; }
+  .stem {
+    position: absolute; bottom: 0; left: -1.5px; width: 3px; height: var(--h); border-radius: 3px;
+    background: linear-gradient(#86EFAC, #4D9B6A); transform: scaleY(0); transform-origin: bottom;
+  }
+  .stem::after {
+    content: ""; position: absolute; left: 3px; top: 55%; width: 16px; height: 9px;
+    background: #86EFAC; border-radius: 0 100% 0 100%; transform: rotate(-25deg);
+  }
+  .head {
+    position: absolute; bottom: var(--h); left: calc(var(--s) / -2); width: var(--s); height: var(--s);
+    margin-bottom: calc(var(--s) / -2); transform: scale(0); overflow: visible;
+    filter: drop-shadow(0 2px 3px rgba(219, 39, 119, .3));
+  }
+  .petals { transform-origin: 50px 50px; }
+  .tp { transform-origin: 50px 92px; }
+  .tl { transform: rotate(18deg); } .tr { transform: rotate(-18deg); }
+  .rs { transform-origin: 50px 50px; transform: scale(0); }
+  .garden.bloom .stem { animation: grow 1.4s cubic-bezier(.2, .7, .2, 1) var(--d) both; }
+  .garden.bloom .head { animation: pop 1s cubic-bezier(.3, 1.5, .5, 1) calc(var(--d) + 1.1s) both; }
+  .garden.bloom .petals { animation: spin-open 1.8s ease calc(var(--d) + 1.1s) both; }
+  .garden.bloom .tl { animation: tl-open 1.4s ease calc(var(--d) + 1.5s) both; }
+  .garden.bloom .tr { animation: tr-open 1.4s ease calc(var(--d) + 1.5s) both; }
+  .garden.bloom .rs { animation: pop 1s cubic-bezier(.3, 1.5, .5, 1) calc(var(--d) + 1.3s) both; }
+  .garden.bloom .r2 { animation-delay: calc(var(--d) + 1.55s); }
+  .garden.bloom .r3 { animation-delay: calc(var(--d) + 1.8s); }
+  .garden.bloom .r4 { animation-delay: calc(var(--d) + 2s); }
+  .garden.bloom .flower { animation: sway 5s ease-in-out calc(var(--d) + 2.6s) infinite alternate; }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes spin-open { from { transform: rotate(-140deg) scale(.4); } to { transform: rotate(0) scale(1); } }
+  @keyframes tl-open { from { transform: rotate(18deg); } to { transform: rotate(-9deg); } }
+  @keyframes tr-open { from { transform: rotate(-18deg); } to { transform: rotate(9deg); } }
+  @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+  footer { text-align: center; padding: 36px 20px 56px; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--pink-deep); }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+<div class="fly-layer" id="flyLayer" aria-hidden="true"></div>
+<main>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+    <p class="top-greeting">С твоим днём, Айсулу</p>
+    <span class="badge">✿ 17 декабря ✿</span>
+    <h1>С Днём Рождения, Айсулу!</h1>
+    <blockquote class="quote">
+      <p>Stai benissimo quando sorridi</p>
+      <small>Ты прекрасна, когда улыбаешься</small>
+    </blockquote>
+    <a class="btn" href="#wish">Читать поздравление ↓</a>
+    <div class="garden" data-count="12" aria-hidden="true"></div>
+  </header>
+
+  <!-- 2. ПОЗДРАВЛЕНИЕ -->
+  <!-- ✏️ Текст поздравления лежит в абзаце ниже. Переносы строк сохраняются. -->
+  <section id="wish">
+    <div class="card">
+      <h2>Для тебя</h2>
+      <p class="wish">С днём рождения! Поздравляю тебя с 20-летием. Жалко, что в такой важный день я не смог присутствовать и отметить вместе. Надеюсь, в следующем году отпразднуем как следует.
+
+Хотел бы пожелать тебе счастья, крепкого здоровья и всего наилучшего. Не печалься, оно тебе не к лицу, а лучше почаще улыбайся. Мне нравится больше, когда ты улыбаешься, а не грустишь :)
+
+Впереди у тебя много учёбы и интересных целей, пусть всё даётся легко, а сил и вдохновения хватает на каждую задумку. Не забывай, что ты не одна. Если понадобится помощь, совет или просто захочется поговорить, я всегда на связи, 25/8. В любое время отвечу.</p>
+    </div>
+  </section>
+
+  <!-- 3–4. СЮРПРИЗ -->
+  <section id="gift">
+    <div class="card">
+      <div class="terminal">
+        <div class="term-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="term-title">aisulu-wish.sh</span>
+        </div>
+        <div class="term-body">
+          <code><span class="prompt">$</span> ./aisulu-wish.sh<br>Ещё немного тёплых слов для твоих идей, учёбы и больших побед ждут внутри...<span class="cursor"></span></code>
+          <button class="btn btn-big" id="openGift" type="button" aria-expanded="false" aria-controls="giftBox">Открыть послание ✨</button>
+        </div>
+      </div>
+
+      <div class="reveal" id="giftBox">
+        <div>
+          <div class="gift-content">
+            <h3>С 20-летием тебя! 🎉</h3>
+            <div class="gift-note">Пусть у тебя всегда хватает сил, вдохновения и спокойной уверенности, даже когда учёба и задачи кажутся сложными.
+
+Желаю, чтобы рядом были люди, которые искренне поддерживают, а каждый новый шаг приносил радость, рост и поводы для настоящей улыбки. Пусть всё задуманное получается легко и вовремя!
+
+А сам подарок обязательно будет чуть попозже :)</div>
+
+            <div class="garden garden-gift" data-count="10" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 5. ФУТЕР -->
+<footer>
+  <div class="garden garden-foot" data-count="14" aria-hidden="true"></div>
+  Tanti auguri di cuore! ✨
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+  // Розово-золотая палитра конфетти
+  const COLORS = ['#F472B6', '#EC4899', '#FBBF24', '#FFF1F2'];
+  const reduceMotion = false; // открытка намеренно анимированная
+
+  // Безопасный вызов: если CDN не загрузился, страница продолжает работать
+  function burst(opts) {
+    if (reduceMotion || typeof confetti !== 'function') return;
+    confetti(Object.assign({ colors: COLORS, disableForReducedMotion: false }, opts));
+  }
+
+  // Деликатный залп при загрузке
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      burst({ particleCount: 70, spread: 80, origin: { y: 0.35 }, scalar: 0.9 });
+      setTimeout(() => burst({ particleCount: 40, angle: 60, spread: 60, origin: { x: 0, y: 0.6 } }), 250);
+      setTimeout(() => burst({ particleCount: 40, angle: 120, spread: 60, origin: { x: 1, y: 0.6 } }), 250);
+    }, 400);
+  });
+
+  // Открытие послания в один клик
+  const openBtn = document.getElementById('openGift');
+  const giftBox = document.getElementById('giftBox');
+  openBtn.addEventListener('click', () => {
+    giftBox.classList.add('open');
+    openBtn.setAttribute('aria-expanded', 'true');
+    openBtn.disabled = true;
+    openBtn.textContent = 'Послание открыто ✨';
+    openBtn.style.opacity = '.7';
+    openBtn.style.cursor = 'default';
+
+    // Большой залп с двух сторон
+    const end = Date.now() + 1200;
+    (function frame() {
+      burst({ particleCount: 6, angle: 60, spread: 65, origin: { x: 0, y: 0.7 } });
+      burst({ particleCount: 6, angle: 120, spread: 65, origin: { x: 1, y: 0.7 } });
+      if (Date.now() < end) requestAnimationFrame(frame);
+    })();
+    burst({ particleCount: 120, spread: 100, origin: { y: 0.6 } });
+
+    setTimeout(() => document.querySelector('.garden-gift').classList.add('bloom'), 600);
+    setTimeout(() => giftBox.scrollIntoView({ behavior: 'smooth', block: 'center' }), 500);
+  });
+
+  // ===== Атмосфера: лепестки, сердечки, искры, бабочки =====
+  const rnd = (lo, hi) => lo + Math.random() * (hi - lo);
+
+  const ambient = document.getElementById('ambient');
+  for (let i = 0; i < 16; i++) {
+    const el = document.createElement('i');
+    el.className = 'petal';
+    el.style.cssText = 'left:' + rnd(0, 100) + '%;--w:' + rnd(10, 18) + 'px;--x:' + rnd(-80, 80) + 'px;--t:' + rnd(11, 20) + 's;--dl:' + (-rnd(0, 20)) + 's';
+    ambient.appendChild(el);
+  }
+  for (let i = 0; i < 9; i++) {
+    const el = document.createElement('span');
+    el.className = 'heart';
+    el.textContent = '♥';
+    el.style.cssText = 'left:' + rnd(3, 97) + '%;--w:' + rnd(12, 22) + 'px;--x:' + rnd(-40, 40) + 'px;--t:' + rnd(12, 20) + 's;--dl:' + (-rnd(0, 18)) + 's';
+    ambient.appendChild(el);
+  }
+  const sparkles = document.getElementById('sparkles');
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('span');
+    el.textContent = '✦';
+    el.style.cssText = 'left:' + rnd(4, 94) + '%;top:' + rnd(4, 80) + '%;--w:' + rnd(10, 20) + 'px;--t:' + rnd(2, 5) + 's;--dl:' + (-rnd(0, 5)) + 's';
+    sparkles.appendChild(el);
+  }
+
+  // Бабочки: [цвет крыла 1, цвет крыла 2, траектория, длительность, задержка]
+  const flyLayer = document.getElementById('flyLayer');
+  const BUTTERFLIES = [
+    ['#F9A8D4', '#EC4899', 'path-a', 26, -3],
+    ['#FDE68A', '#FBBF24', 'path-b', 32, -14],
+    ['#DDD6FE', '#C084FC', 'path-a', 38, -24],
+    ['#FBCFE8', '#F472B6', 'path-b', 29, -8]
+  ];
+  BUTTERFLIES.forEach(([w1, w2, path, t, dl]) => {
+    const el = document.createElement('div');
+    el.className = 'bfly';
+    el.style.cssText = '--w1:' + w1 + ';--w2:' + w2 + ';--path:' + path + ';--t:' + t + 's;--dl:' + dl + 's';
+    el.innerHTML = '<svg viewBox="0 0 60 50" width="52" height="44"><g class="wings">' +
+      '<path class="w1" d="M30 25C20 5 2 4 4 20C5 30 20 32 30 25Z"/>' +
+      '<path class="w2" d="M30 25C22 40 8 46 10 34C11 30 22 27 30 25Z"/>' +
+      '<path class="w1" d="M30 25C40 5 58 4 56 20C55 30 40 32 30 25Z"/>' +
+      '<path class="w2" d="M30 25C38 40 52 46 50 34C49 30 38 27 30 25Z"/></g>' +
+      '<path d="M30 14L30 38" stroke="#7A2A4A" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M30 15Q26 6 22 6M30 15Q34 6 38 6" stroke="#7A2A4A" fill="none" stroke-width="1"/></svg>';
+    flyLayer.appendChild(el);
+  });
+
+  // ===== Цветы: ромашка, тюльпан, роза =====
+  const PALETTE = [['#F9A8D4', '#EC4899'], ['#FBCFE8', '#F472B6'], ['#FDE68A', '#FBBF24'], ['#FFF1F2', '#F9A8D4']];
+
+  function headSVG(type, c1, c2) {
+    if (type === 1) { // тюльпан
+      return '<svg class="head" viewBox="0 0 100 100">' +
+        '<path class="tp tl" d="M50 92C26 90 22 56 34 28C46 42 52 62 50 92Z" fill="' + c2 + '"/>' +
+        '<path class="tp tr" d="M50 92C74 90 78 56 66 28C54 42 48 62 50 92Z" fill="' + c2 + '"/>' +
+        '<path d="M50 92C36 80 38 46 50 18C62 46 64 80 50 92Z" fill="' + c1 + '"/></svg>';
+    }
+    if (type === 2) { // роза
+      return '<svg class="head" viewBox="0 0 100 100">' +
+        '<circle class="rs r1" cx="50" cy="50" r="32" fill="#DB2777"/>' +
+        '<circle class="rs r2" cx="50" cy="50" r="23" fill="#F472B6"/>' +
+        '<circle class="rs r3" cx="50" cy="50" r="14" fill="#DB2777"/>' +
+        '<path class="rs r4" d="M50 40c9 0 13 9 6 15s-17 2-15-7" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/></svg>';
+    }
+    let petals = ''; // ромашка
+    for (let k = 0; k < 10; k++) {
+      petals += '<ellipse cx="50" cy="26" rx="9" ry="22" fill="' + (k % 2 ? c1 : c2) + '" transform="rotate(' + (k * 36) + ' 50 50)"/>';
+    }
+    return '<svg class="head" viewBox="0 0 100 100"><g class="petals">' + petals + '</g><circle cx="50" cy="50" r="10" fill="#FBBF24"/></svg>';
+  }
+
+  function buildGarden(garden) {
+    const total = +garden.dataset.count || 8;
+    for (let i = 0; i < total; i++) {
+      const [c1, c2] = PALETTE[i % PALETTE.length];
+      const el = document.createElement('div');
+      el.className = 'flower';
+      el.style.left = (4 + (i / (total - 1)) * 92) + '%';
+      el.style.setProperty('--d', (i * 0.16 + Math.random() * 0.25).toFixed(2) + 's');
+      el.style.setProperty('--h', rnd(50, 95).toFixed(0) + 'px');
+      el.style.setProperty('--s', rnd(38, 58).toFixed(0) + 'px');
+      el.innerHTML = '<i class="stem"></i>' + headSVG(i % 3, c1, c2);
+      garden.appendChild(el);
+    }
+  }
+
+  // Цветение запускается, когда сад попадает на экран (первый сад — сразу после загрузки)
+  const gardens = document.querySelectorAll('.garden');
+  gardens.forEach(buildGarden);
+  const gardenObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('bloom'); gardenObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0 });
+  gardens.forEach(g => gardenObserver.observe(g));
+  setTimeout(() => document.querySelector('.hero .garden').classList.add('bloom'), 300);
+</script>
+</body>
+</html>
